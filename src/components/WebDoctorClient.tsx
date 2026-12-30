@@ -422,8 +422,49 @@ export function SiteSasthoClient() {
         </ol>
       </section>
 
+      {/* Editorial SEO Insight Band: Why Website Health Matters */}
+      <section className="bg-[#F0EEE6]/70 border-y border-[#E2DFD5]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
+            WHY IT MATTERS // বাংলাদেশের ব্যবসার জন্য
+          </p>
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#1A1E1D] max-w-2xl">
+            কেন নিয়মিত ওয়েবসাইটের স্পিড, UX ও SEO চেক করা জরুরি?
+          </h2>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article className="border-t-2 border-[#0F4C45] pt-4">
+              <h3 className="text-lg font-bold text-[#1A1E1D]">
+                ৪জি মোবাইলে দ্রুত লোড
+              </h3>
+              <p className="mt-2 text-sm sm:text-[15px] text-[#525B58] leading-relaxed">
+                বাংলাদেশের বেশিরভাগ কাস্টমার Facebook বা Google থেকে Android ফোনে ওয়েবসাইটে আসেন। পেজ ধীর হলে তারা অপেক্ষা না করেই অন্য পেজে চলে যান।
+              </p>
+            </article>
+
+            <article className="border-t-2 border-[#D97706] pt-4">
+              <h3 className="text-lg font-bold text-[#1A1E1D]">
+                Google সার্চ র‍্যাঙ্কিং ও SEO
+              </h3>
+              <p className="mt-2 text-sm sm:text-[15px] text-[#525B58] leading-relaxed">
+                সঠিক Title, Meta Description, H1 হেডিং, মোবাইল ভিউপোর্ট ও ভাঙামুক্ত লিংক থাকলে Google সহজে আপনার ব্যবসা গ্রাহকদের সামনে দেখায়।
+              </p>
+            </article>
+
+            <article className="border-t-2 border-[#15803D] pt-4">
+              <h3 className="text-lg font-bold text-[#1A1E1D]">
+                নিরাপত্তা ও কাস্টমারের বিশ্বাস
+              </h3>
+              <p className="mt-2 text-sm sm:text-[15px] text-[#525B58] leading-relaxed">
+                HTTPS, বেসিক সিকিউরিটি হেডার ও এররমুক্ত পেজ থাকলে ব্রাউজারে কোনো সতর্কতা দেখায় না — এতে কাস্টমার নির্ভয়ে অর্ডার বা যোগাযোগ করেন।
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* Visible SEO FAQ Section (matches FAQPage JSON-LD schema) */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
         <div className="pb-5 border-b border-[#E2DFD5]">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
             FAQ // সাধারণ প্রশ্নোত্তর

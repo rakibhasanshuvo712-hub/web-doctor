@@ -8,6 +8,17 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/admin", "/api/"],
       },
+      {
+        userAgent: [
+          "GPTBot",
+          "OAI-SearchBot",
+          "ClaudeBot",
+          "PerplexityBot",
+          "Google-Extended",
+        ],
+        allow: ["/", "/llms.txt"],
+        disallow: ["/admin", "/api/"],
+      },
     ],
     sitemap: "https://sitesastho.vercel.app/sitemap.xml",
     host: "https://sitesastho.vercel.app",
