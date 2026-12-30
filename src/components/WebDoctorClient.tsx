@@ -438,25 +438,50 @@ export function WebDoctorClient() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href={siteConfig.links.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#D97706] hover:bg-[#B45309] text-white font-semibold px-6 py-3.5 text-base transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Facebook-এ মেসেজ করুন
-              </a>
-              <a
-                href={siteConfig.links.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-white/35 hover:bg-white/10 text-white font-semibold px-6 py-3.5 text-base transition-colors"
-              >
-                MavroNex ওয়েবসাইট দেখুন
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
+            <div className="flex flex-col gap-3 min-w-[260px]">
+              <div className="flex flex-col sm:flex-row gap-3">
+                {siteConfig.links.whatsappContacts.map((contact, idx) => (
+                  <a
+                    key={contact.display}
+                    href={contact.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex flex-col items-center justify-center px-5 py-3 text-center transition-colors ${
+                      idx === 0
+                        ? "bg-[#D97706] hover:bg-[#B45309] text-white"
+                        : "bg-[#0F4C45] hover:bg-[#0A3631] border border-white/25 text-white"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-sm sm:text-base">
+                      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {contact.label}
+                    </span>
+                    <span className="mt-0.5 font-mono text-xs opacity-90">
+                      {contact.display}
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={siteConfig.links.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-white/35 hover:bg-white/10 text-white font-semibold px-5 py-2.5 text-sm transition-colors"
+                >
+                  Facebook পেজ দেখুন
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={siteConfig.links.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-white/35 hover:bg-white/10 text-white font-semibold px-5 py-2.5 text-sm transition-colors"
+                >
+                  MavroNex ওয়েবসাইট
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
