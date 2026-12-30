@@ -67,6 +67,12 @@ export const metadata: Metadata = {
     title: "SiteSastho",
     statusBarStyle: "default",
   },
+  other: {
+    "geo.region": "BD",
+    "geo.placename": "Bangladesh",
+    "content-language": "bn-BD, en",
+    "rating": "General",
+  },
   openGraph: {
     type: "website",
     locale: "bn_BD",
