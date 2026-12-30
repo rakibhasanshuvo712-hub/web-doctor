@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api/"],
       },
     ],
-    sitemap: "https://web-doctor-rho.vercel.app/sitemap.xml",
-    host: "https://web-doctor-rho.vercel.app",
+    sitemap: "https://sitesastho.vercel.app/sitemap.xml",
+    host: "https://sitesastho.vercel.app",
   };
 }

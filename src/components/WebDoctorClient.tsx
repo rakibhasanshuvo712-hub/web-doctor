@@ -82,7 +82,7 @@ const LEDGER_ITEMS = [
   },
 ];
 
-export function WebDoctorClient() {
+export function SiteSasthoClient() {
   const [urlInput, setUrlInput] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

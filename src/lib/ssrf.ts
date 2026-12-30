@@ -182,7 +182,7 @@ export async function safeFetch(
         signal: controller.signal,
         headers: {
           "User-Agent":
-            "Mozilla/5.0 (compatible; SiteSasthoBot/1.0; +https://web-doctor-rho.vercel.app)",
+            "Mozilla/5.0 (compatible; SiteSasthoBot/1.0; +https://sitesastho.vercel.app)",
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
           "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
         },

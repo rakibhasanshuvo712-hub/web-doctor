@@ -16,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const SITE_URL = "https://web-doctor-rho.vercel.app";
+const SITE_URL = "https://sitesastho.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

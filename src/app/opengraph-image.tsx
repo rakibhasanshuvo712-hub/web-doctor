@@ -125,7 +125,7 @@ export default function OpenGraphImage() {
             color: "#525B58",
           }}
         >
-          <span>web-doctor-rho.vercel.app</span>
+          <span>sitesastho.vercel.app</span>
           <span style={{ color: "#0F4C45", fontWeight: 700 }}>
             Instant Diagnostic Report · Bangla & English
           </span>

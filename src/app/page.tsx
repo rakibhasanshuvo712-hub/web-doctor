@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { WebDoctorClient } from "@/components/WebDoctorClient";
+import { SiteSasthoClient } from "@/components/WebDoctorClient";
 import { siteConfig } from "@/config/site.config";
 
 export default function HomePage() {
@@ -10,7 +10,7 @@ export default function HomePage() {
         "@type": "WebSite",
         name: "SiteSastho",
         alternateName: ["সাইটস্বাস্থ্য", "Site Sastho"],
-        url: "https://web-doctor-rho.vercel.app",
+        url: "https://sitesastho.vercel.app",
         inLanguage: ["bn-BD", "en"],
         publisher: {
           "@type": "Organization",
@@ -22,7 +22,7 @@ export default function HomePage() {
         "@type": "WebApplication",
         name: siteConfig.appName,
         alternateName: "সাইটস্বাস্থ্য",
-        url: "https://web-doctor-rho.vercel.app",
+        url: "https://sitesastho.vercel.app",
         description:
           "Free website health checker for Bangladeshi businesses — tests speed (Google PageSpeed), mobile friendliness, HTTPS, SEO, UX/layout, links, buttons, and errors in simple Bengali.",
         applicationCategory: "DeveloperApplication",
@@ -75,7 +75,7 @@ export default function HomePage() {
             "@type": "ListItem",
             position: 1,
             name: "SiteSastho",
-            item: "https://web-doctor-rho.vercel.app/",
+            item: "https://sitesastho.vercel.app/",
           },
         ],
       },
@@ -174,7 +174,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <WebDoctorClient />
+      <SiteSasthoClient />
 
       {/* Clean Footer */}
       <footer className="bg-[#122624] text-[#B8C4C0] border-t border-white/10">
