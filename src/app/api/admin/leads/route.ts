@@ -1,4 +1,4 @@
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { purgeExpiredLeads } from "@/db/cleanup";
@@ -84,6 +84,63 @@ export async function GET(request: Request) {
   } catch {
     return NextResponse.json(
       { error: "লিড তালিকা লোড করা যায়নি।" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  const authed = await isAuthenticatedAdmin();
+  if (!authed) {
+    return NextResponse.json({ error: "অনুমতি নেই। লগইন করুন।" }, { status: 401 });
+  }
+
+  if (!isDatabaseConfigured()) {
+    return NextResponse.json(
+      { error: "DATABASE_URL সেট করা নেই।" },
+      { status: 503 }
+    );
+  }
+
+  const url = new URL(request.url);
+  const deleteAll = url.searchParams.get("all") === "true";
+  const idParam = url.searchParams.get("id");
+
+  try {
+    const db = getDb();
+
+    if (deleteAll) {
+      const deleted = await db.delete(leads).returning({ id: leads.id });
+      return NextResponse.json(
+        { ok: true, deletedCount: deleted.length },
+        { status: 200 }
+      );
+    }
+
+    if (!idParam || !/^\d+$/.test(idParam)) {
+      return NextResponse.json(
+        { error: "সঠিক লিড ID পাওয়া যায়নি।" },
+        { status: 400 }
+      );
+    }
+
+    const numericId = Number.parseInt(idParam, 10);
+    const deleted = await db
+      .delete(leads)
+      .where(eq(leads.id, numericId))
+      .returning({ id: leads.id });
+
+    if (deleted.length === 0) {
+      return NextResponse.json(
+        { error: "এই লিডটি খুঁজে পাওয়া যায়নি।" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ ok: true, deletedId: numericId }, { status: 200 });
+  } catch {
+    return NextResponse.json(
+      { error: "লিড ডিলিট করা যায়নি। আবার চেষ্টা করুন।" },
       { status: 500 }
     );
   }

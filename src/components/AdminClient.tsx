@@ -10,6 +10,7 @@ import {
   Lock,
   LogOut,
   RefreshCw,
+  Trash2,
 } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 import type { LeadRecord } from "@/lib/types";
@@ -29,6 +30,9 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
   const [leads, setLeads] = useState<LeadRecord[]>([]);
   const [leadsLoading, setLeadsLoading] = useState(false);
   const [leadsError, setLeadsError] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deletingAll, setDeletingAll] = useState(false);
 
   const loadLeads = useCallback(async () => {
     setLeadsLoading(true);
@@ -98,6 +102,72 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthed(false);
     setLeads([]);
+  }
+
+  async function handleDeleteOne(lead: LeadRecord) {
+    const ok = window.confirm(
+      `"${lead.name}" (${lead.email}) এর লিডটি ডাটাবেস থেকে স্থায়ীভাবে মুছে ফেলতে চান?`
+    );
+    if (!ok) return;
+
+    setDeletingId(lead.id);
+    setLeadsError(null);
+    setActionMessage(null);
+    try {
+      const res = await fetch(`/api/admin/leads?id=${lead.id}`, {
+        method: "DELETE",
+      });
+      if (res.status === 401) {
+        setAuthed(false);
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setLeadsError(data.error ?? "লিড ডিলিট করা যায়নি।");
+        return;
+      }
+      setLeads((prev) => prev.filter((item) => item.id !== lead.id));
+      setActionMessage(`"${lead.name}" এর লিডটি ডাটাবেস থেকে মুছে ফেলা হয়েছে।`);
+    } catch {
+      setLeadsError("নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  async function handleDeleteAll() {
+    if (leads.length === 0) return;
+    const ok = window.confirm(
+      `সাবধান! সবগুলো (${leads.length}টি) লিড ডাটাবেস থেকে স্থায়ীভাবে মুছে ফেলা হবে। নিশ্চিত?`
+    );
+    if (!ok) return;
+
+    setDeletingAll(true);
+    setLeadsError(null);
+    setActionMessage(null);
+    try {
+      const res = await fetch("/api/admin/leads?all=true", {
+        method: "DELETE",
+      });
+      if (res.status === 401) {
+        setAuthed(false);
+        return;
+      }
+      const data = (await res.json().catch(() => ({}))) as {
+        deletedCount?: number;
+        error?: string;
+      };
+      if (!res.ok) {
+        setLeadsError(data.error ?? "সব লিড ডিলিট করা যায়নি।");
+        return;
+      }
+      setLeads([]);
+      setActionMessage(`মোট ${data.deletedCount ?? 0}টি লিড ডাটাবেস থেকে মুছে ফেলা হয়েছে।`);
+    } catch {
+      setLeadsError("নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+    } finally {
+      setDeletingAll(false);
+    }
   }
 
   function scoreBadgeClass(score: number): string {
@@ -256,12 +326,34 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
                   <Download className="h-4 w-4" aria-hidden="true" />
                   CSV ডাউনলোড
                 </a>
+                <button
+                  type="button"
+                  onClick={() => void handleDeleteAll()}
+                  disabled={deletingAll || leadsLoading || leads.length === 0}
+                  className="inline-flex items-center gap-1.5 border border-[#FECACA] bg-[#FEF2F2] hover:bg-[#B91C1C] hover:text-white disabled:opacity-50 px-4 py-2 text-sm font-semibold text-[#B91C1C] transition-colors cursor-pointer disabled:cursor-not-allowed"
+                >
+                  {deletingAll ? (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  সব ডিলিট
+                </button>
               </div>
             </div>
 
             <div className="border-l-[3px] border-[#0F4C45] bg-[#F0EEE6] px-4 py-3 text-sm text-[#1A1E1D]">
               <strong>অটো-ডিলিট চালু:</strong> প্রাইভেসির জন্য ৩০ দিনের পুরনো কাস্টমার লিডগুলো প্রতিদিন স্বয়ংক্রিয়ভাবে ডাটাবেস থেকে মুছে ফেলা হয়।
             </div>
+
+            {actionMessage && (
+              <div
+                role="status"
+                className="border-l-[3px] border-[#15803D] bg-[#ECFDF3] px-4 py-3 text-sm text-[#15803D]"
+              >
+                {actionMessage}
+              </div>
+            )}
 
             {leadsError && (
               <div
@@ -298,6 +390,7 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
                         <th className="py-3 px-4">চেক করা URL</th>
                         <th className="py-3 px-4 text-right">স্কোর</th>
                         <th className="py-3 px-4 text-right">ডিলিট বাকি</th>
+                        <th className="py-3 px-4 text-right">অ্যাকশন</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ECEAE1]">
@@ -342,6 +435,22 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
                           </td>
                           <td className="py-3 px-4 text-right whitespace-nowrap font-mono text-xs text-[#525B58] tabular-nums">
                             {daysRemaining(lead.createdAt)} দিন
+                          </td>
+                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                            <button
+                              type="button"
+                              onClick={() => void handleDeleteOne(lead)}
+                              disabled={deletingId === lead.id || deletingAll}
+                              aria-label={`${lead.name} এর লিড ডিলিট করুন`}
+                              className="inline-flex items-center gap-1 border border-[#FECACA] bg-white hover:bg-[#B91C1C] hover:text-white disabled:opacity-50 px-2.5 py-1 text-xs font-semibold text-[#B91C1C] transition-colors cursor-pointer"
+                            >
+                              {deletingId === lead.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                              ) : (
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              )}
+                              ডিলিট
+                            </button>
                           </td>
                         </tr>
                       ))}
