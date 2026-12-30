@@ -52,7 +52,7 @@ export interface HealthReport {
   checks: CheckResult[];
   pageSpeed: PageSpeedData | null;
   aiSummary: string;
-  aiSource: "gemini" | "groq" | "fallback";
+  aiSource: "openrouter" | "gemini" | "groq" | "fallback";
   counts: {
     pass: number;
     warning: number;

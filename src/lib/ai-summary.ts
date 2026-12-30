@@ -120,21 +120,71 @@ async function tryGroq(prompt: string): Promise<string | null> {
   }
 }
 
+async function tryOpenRouter(prompt: string): Promise<string | null> {
+  const key = process.env.OPENROUTER_API_KEY?.trim();
+  if (!key) return null;
+
+  const customModel = process.env.OPENROUTER_MODEL?.trim();
+  const candidates = customModel
+    ? [customModel]
+    : ["particle-ai/particle-1:free", "google/gemma-4-26b-a4b-it:free", "openrouter/free"];
+
+  for (const model of candidates) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), siteConfig.limits.aiTimeoutMs);
+    try {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${key}`,
+          "HTTP-Referer": siteConfig.links.website,
+          "X-Title": siteConfig.appName,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0.4,
+          max_tokens: 260,
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) continue;
+      const data = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      const text = data.choices?.[0]?.message?.content?.trim();
+      if (text && text.length > 20) return text;
+    } catch {
+      continue;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  return null;
+}
+
 export async function generateBengaliSummary(
   url: string,
   overallScore: number,
   checks: CheckResult[],
   pageSpeed: PageSpeedData | null
-): Promise<{ text: string; source: "gemini" | "groq" | "fallback" }> {
+): Promise<{ text: string; source: "openrouter" | "gemini" | "groq" | "fallback" }> {
   const fallback = buildFallbackSummary(overallScore, checks, pageSpeed);
 
+  const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY?.trim());
   const hasGemini = Boolean(process.env.GEMINI_API_KEY?.trim());
   const hasGroq = Boolean(process.env.GROQ_API_KEY?.trim());
-  if (!hasGemini && !hasGroq) {
+  if (!hasOpenRouter && !hasGemini && !hasGroq) {
     return { text: fallback, source: "fallback" };
   }
 
   const prompt = buildPrompt(url, overallScore, checks, pageSpeed);
+
+  if (hasOpenRouter) {
+    const openRouterText = await tryOpenRouter(prompt);
+    if (openRouterText) return { text: openRouterText, source: "openrouter" };
+  }
 
   if (hasGemini) {
     const geminiText = await tryGemini(prompt);
