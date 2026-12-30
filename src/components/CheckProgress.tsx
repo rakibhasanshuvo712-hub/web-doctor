@@ -37,7 +37,7 @@ export function CheckProgress({ url }: CheckProgressProps) {
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E2DFD5]">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
-              WD-SCAN // LIVE CHECKUP
+              SS-SCAN // LIVE CHECKUP
             </p>
             <h2 className="mt-1 text-xl sm:text-2xl font-bold text-[#1A1E1D]">
               ওয়েবসাইট পরীক্ষা চলছে...

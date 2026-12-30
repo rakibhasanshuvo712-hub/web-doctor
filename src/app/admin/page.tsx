@@ -3,7 +3,7 @@ import { AdminClient } from "@/components/AdminClient";
 import { isAdminConfigured, isAuthenticatedAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Admin Leads — WebDoctor",
+  title: "Admin Leads — SiteSastho",
   robots: { index: false, follow: false },
 };
 

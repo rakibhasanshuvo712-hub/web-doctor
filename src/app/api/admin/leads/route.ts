@@ -71,7 +71,7 @@ export async function GET(request: Request) {
         status: 200,
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
-          "Content-Disposition": `attachment; filename="webdoctor-leads-${new Date().toISOString().slice(0, 10)}.csv"`,
+          "Content-Disposition": `attachment; filename="sitesastho-leads-${new Date().toISOString().slice(0, 10)}.csv"`,
           "Cache-Control": "no-store",
         },
       });

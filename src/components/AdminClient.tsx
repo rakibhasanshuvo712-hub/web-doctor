@@ -220,7 +220,7 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
               <Lock className="h-5 w-5 text-[#0F4C45]" aria-hidden="true" />
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#0F4C45]">
-                  WD-ADMIN
+                  SS-ADMIN
                 </p>
                 <h1 className="text-xl font-bold text-[#1A1E1D]">অ্যাডমিন লগইন</h1>
               </div>
@@ -299,7 +299,7 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2DFD5]">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
-                  WD-ADMIN // LEADS
+                  SS-ADMIN // LEADS
                 </p>
                 <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#1A1E1D]">
                   সংগ্রহীত লিড তালিকা ({leads.length})

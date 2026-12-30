@@ -139,7 +139,7 @@ export function ResultsReport({ report, onReset }: ResultsReportProps) {
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E2DFD5]">
           <div className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
-              WD-DX // DIAGNOSTIC REPORT
+              SS-DX // DIAGNOSTIC REPORT
             </p>
             <p className="mt-1 font-mono text-sm sm:text-base font-semibold text-[#1A1E1D] break-all">
               {report.finalUrl}
@@ -193,8 +193,8 @@ export function ResultsReport({ report, onReset }: ResultsReportProps) {
         <div className="mt-7 border-l-[3px] border-[#0F4C45] bg-[#F8F7F2] px-5 py-4">
           <p className="font-mono text-[11px] uppercase tracking-wider text-[#0F4C45]">
             {report.aiSource === "fallback"
-              ? "WebDoctor সারাংশ"
-              : `WebDoctor AI বিশ্লেষণ (${report.aiSource})`}
+              ? "SiteSastho সারাংশ"
+              : `SiteSastho AI বিশ্লেষণ (${report.aiSource})`}
           </p>
           <p className="mt-1.5 text-[15px] sm:text-base leading-relaxed text-[#1A1E1D]">
             {report.aiSummary}

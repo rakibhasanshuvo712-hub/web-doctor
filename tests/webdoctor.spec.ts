@@ -16,7 +16,7 @@ test.describe("WebDoctor end-to-end checks", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "আপনার ওয়েবসাইট কতটা ভালো"
     );
-    await expect(page.getByText("WebDoctor").first()).toBeVisible();
+    await expect(page.getByText("SiteSastho").first()).toBeVisible();
 
     const overflow = await page.evaluate(() => {
       return document.documentElement.scrollWidth > document.documentElement.clientWidth;
@@ -68,7 +68,7 @@ test.describe("WebDoctor end-to-end checks", () => {
 
     // Wait for results report
     await expect(page.locator("#results")).toBeVisible({ timeout: 45_000 });
-    await expect(page.getByText("WD-DX // DIAGNOSTIC REPORT")).toBeVisible();
+    await expect(page.getByText("SS-DX // DIAGNOSTIC REPORT")).toBeVisible();
     await expect(page.locator("#results").getByText("CHK-03 · HTTPS Security")).toBeVisible();
 
     // No horizontal overflow on results
@@ -127,7 +127,7 @@ test.describe("WebDoctor end-to-end checks", () => {
       await page.fill("#admin-email", TEST_ADMIN_EMAIL);
       await page.fill("#admin-password", TEST_ADMIN_PASSWORD);
       await page.getByRole("button", { name: "প্রবেশ করুন" }).click();
-      await expect(page.getByText("WD-ADMIN // LEADS")).toBeVisible();
+      await expect(page.getByText("SS-ADMIN // LEADS")).toBeVisible();
 
       await page.screenshot({
         path: `test-results/admin-dashboard-${testInfo.project.name}.png`,

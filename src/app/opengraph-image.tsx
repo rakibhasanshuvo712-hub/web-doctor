@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "WebDoctor — Free Website Health Checker by MavroNex Solutions";
+export const alt = "SiteSastho — Free Website Health Checker by MavroNex Solutions";
 export const size = {
   width: 1200,
   height: 630,
@@ -23,7 +23,6 @@ export default function OpenGraphImage() {
           borderBottom: "14px solid #18312E",
         }}
       >
-        {/* Top Row */}
         <div
           style={{
             display: "flex",
@@ -34,8 +33,8 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div
               style={{
-                width: 60,
-                height: 60,
+                width: 62,
+                height: 62,
                 background: "#0F4C45",
                 display: "flex",
                 alignItems: "center",
@@ -57,13 +56,13 @@ export default function OpenGraphImage() {
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span
                 style={{
-                  fontSize: 38,
+                  fontSize: 40,
                   fontWeight: 700,
                   color: "#1A1E1D",
                   letterSpacing: "-0.02em",
                 }}
               >
-                WebDoctor
+                SiteSastho
               </span>
               <span
                 style={{
@@ -82,7 +81,7 @@ export default function OpenGraphImage() {
               background: "#FFFBEB",
               border: "2px solid #D97706",
               color: "#B45309",
-              padding: "10px 20px",
+              padding: "10px 22px",
               fontSize: 20,
               fontWeight: 700,
             }}
@@ -91,14 +90,13 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Headline */}
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
-              fontSize: 64,
+              fontSize: 66,
               fontWeight: 700,
               color: "#1A1E1D",
-              lineHeight: 1.12,
+              lineHeight: 1.1,
               letterSpacing: "-0.02em",
             }}
           >
@@ -116,7 +114,6 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Footer strip */}
         <div
           style={{
             display: "flex",
@@ -130,7 +127,7 @@ export default function OpenGraphImage() {
         >
           <span>web-doctor-rho.vercel.app</span>
           <span style={{ color: "#0F4C45", fontWeight: 700 }}>
-            Instant Report in Bangla & English
+            Instant Diagnostic Report · Bangla & English
           </span>
         </div>
       </div>

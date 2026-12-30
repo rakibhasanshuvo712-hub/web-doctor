@@ -7,14 +7,39 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        name: "SiteSastho",
+        alternateName: ["সাইটস্বাস্থ্য", "Site Sastho"],
+        url: "https://web-doctor-rho.vercel.app",
+        inLanguage: ["bn-BD", "en"],
+        publisher: {
+          "@type": "Organization",
+          name: siteConfig.companyName,
+          url: siteConfig.links.website,
+        },
+      },
+      {
         "@type": "WebApplication",
         name: siteConfig.appName,
+        alternateName: "সাইটস্বাস্থ্য",
         url: "https://web-doctor-rho.vercel.app",
         description:
-          "Free website health checker for Bangladeshi businesses — tests speed (PageSpeed), mobile friendliness, HTTPS, SEO, UX/layout, links, buttons, and errors.",
+          "Free website health checker for Bangladeshi businesses — tests speed (Google PageSpeed), mobile friendliness, HTTPS, SEO, UX/layout, links, buttons, and errors in simple Bengali.",
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Any",
         inLanguage: ["bn", "en"],
+        featureList: [
+          "Google PageSpeed Mobile Speed Test",
+          "HTTPS & HTTP-to-HTTPS Redirect Check",
+          "Mobile Friendly Viewport Check",
+          "Design, Layout & Customer UX Audit",
+          "Links, Outbound Domains & Buttons Check",
+          "Server & Visible Error Detection",
+          "SEO Basics (Title, Meta Description, H1, Favicon)",
+          "Server Response Time (TTFB)",
+          "Page Availability & Redirect Count",
+          "Basic Security Headers Check",
+        ],
         offers: {
           "@type": "Offer",
           price: "0",
@@ -49,7 +74,7 @@ export default function HomePage() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "WebDoctor",
+            name: "SiteSastho",
             item: "https://web-doctor-rho.vercel.app/",
           },
         ],
@@ -59,15 +84,15 @@ export default function HomePage() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "WebDoctor কি সম্পূর্ণ ফ্রি?",
+            name: "SiteSastho কি সম্পূর্ণ ফ্রি?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "হ্যাঁ, WebDoctor দিয়ে আপনি ফ্রিতে আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, লিংক, এরর ও SEO চেক করতে পারবেন। কোনো অ্যাকাউন্ট খুলতে হয় না।",
+              text: "হ্যাঁ, SiteSastho দিয়ে আপনি সম্পূর্ণ ফ্রিতে আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, লিংক, এরর ও SEO চেক করতে পারবেন। কোনো অ্যাকাউন্ট খুলতে হয় না।",
             },
           },
           {
             "@type": "Question",
-            name: "WebDoctor কোন ১০টি বিষয় চেক করে?",
+            name: "SiteSastho কোন ১০টি বিষয় চেক করে?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "Google PageSpeed, HTTPS ও redirect, Mobile Friendly viewport, ডিজাইন ও UX কাঠামো, বাইরের/ভাঙা লিংক ও বাটন, দৃশ্যমান এরর মেসেজ, SEO ট্যাগ, TTFB রেসপন্স সময়, HTTP স্ট্যাটাস ও নিরাপত্তা হেডার।",
@@ -75,7 +100,7 @@ export default function HomePage() {
           },
           {
             "@type": "Question",
-            name: "ওয়েবসাইট স্লো বা এরর থাকলে কী প্রভাব পড়ে?",
+            name: "ওয়েবসাইট স্লো বা এরর থাকলে ব্যবসার কী ক্ষতি হয়?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "মোবাইল ডেটায় সাইট দেরিতে খুললে বা ভাঙা লিংক/এরর দেখালে গ্রাহকরা না কিনেই ফিরে যান এবং Google সার্চ র‍্যাঙ্কিংয়েও সাইট পিছিয়ে পড়ে।",
@@ -83,7 +108,15 @@ export default function HomePage() {
           },
           {
             "@type": "Question",
-            name: "সমস্যাগুলো ঠিক করতে চাইলে কী করব?",
+            name: "SiteSastho কি আমার ওয়েবসাইটের কোনো তথ্য সংরক্ষণ করে?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "না, শুধু আপনি যদি নিজে সম্মতি দিয়ে রিপোর্ট ফর্ম পূরণ করেন তাহলেই আপনার তথ্য সংরক্ষিত হয়, এবং ৩০ দিন পর তা স্বয়ংক্রিয়ভাবে ডিলিট হয়ে যায়।",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "সমস্যাগুলো ঠিক করতে চাইলে কীভাবে যোগাযোগ করব?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "পেজের নিচে থাকা MavroNex Solutions-এর WhatsApp (মেহেরিন — CEO বা রাকিব — CTO) অথবা Facebook পেজ বাটনে ক্লিক করে সরাসরি যোগাযোগ করতে পারবেন।",
@@ -154,7 +187,7 @@ export default function HomePage() {
           </p>
           <div className="flex items-center gap-5">
             <span className="text-[#94A39E]">
-              ফ্রি ওয়েবসাইট হেলথ চেকার
+              ফ্রি ওয়েবসাইট হেলথ চেকার (সাইটস্বাস্থ্য)
             </span>
           </div>
         </div>
