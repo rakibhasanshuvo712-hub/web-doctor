@@ -251,6 +251,11 @@ export function ResultsReport({ report, onReset }: ResultsReportProps) {
           </ol>
         </div>
       )}
+
+      {/* Honest scope note */}
+      <p className="mt-6 text-xs sm:text-sm text-[#525B58] border border-[#E2DFD5] bg-[#F0EEE6]/60 px-4 py-3 leading-relaxed">
+        <strong>নোট:</strong> এই অটোমেটেড রিপোর্টে HTML কাঠামো, নমুনা লিংক, সার্ভার এরর মেসেজ, SEO, নিরাপত্তা ও Google PageSpeed যাচাই করা হয়। আসল ফোনে পিক্সেল-বাই-পিক্সেল ভিজ্যুয়াল ডিজাইন রিভিউ এবং সব বাটনের ম্যানুয়াল টেস্টের জন্য MavroNex Solutions-এর সাথে যোগাযোগ করতে পারেন।
+      </p>
     </section>
   );
 }

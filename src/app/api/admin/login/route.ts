@@ -5,6 +5,8 @@ import {
   createSessionToken,
   getAdminCookieOptions,
   isAdminConfigured,
+  isAdminEmailRequired,
+  verifyAdminEmail,
   verifyAdminPassword,
 } from "@/lib/auth";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -12,6 +14,7 @@ import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 
 const loginSchema = z.object({
+  email: z.string().trim().email("সঠিক অ্যাডমিন ইমেইল লিখুন।").max(180).optional().or(z.literal("")),
   password: z.string().min(1, "পাসওয়ার্ড লিখুন।").max(200),
 });
 
@@ -47,14 +50,24 @@ export async function POST(request: Request) {
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "পাসওয়ার্ড লিখুন।" },
+      { error: parsed.error.issues[0]?.message ?? "সঠিক ইমেইল ও পাসওয়ার্ড লিখুন।" },
       { status: 400 }
     );
   }
 
-  if (!verifyAdminPassword(parsed.data.password)) {
+  if (isAdminEmailRequired() && !parsed.data.email) {
     return NextResponse.json(
-      { error: "পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।" },
+      { error: "অ্যাডমিন ইমেইল লিখুন।" },
+      { status: 400 }
+    );
+  }
+
+  if (
+    !verifyAdminEmail(parsed.data.email ?? "") ||
+    !verifyAdminPassword(parsed.data.password)
+  ) {
+    return NextResponse.json(
+      { error: "ইমেইল বা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।" },
       { status: 401 }
     );
   }

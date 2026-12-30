@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+const TEST_ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? "rakibhasanshuvo712@gmail.com";
 const TEST_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "webdoctor-test-pass";
 
 test.describe("WebDoctor end-to-end checks", () => {
@@ -116,12 +117,14 @@ test.describe("WebDoctor end-to-end checks", () => {
     });
 
     // Wrong password
+    await page.fill("#admin-email", TEST_ADMIN_EMAIL);
     await page.fill("#admin-password", "definitely-wrong-password");
     await page.getByRole("button", { name: "প্রবেশ করুন" }).click();
     await expect(page.locator("[role='alert']:not(#__next-route-announcer__)")).toContainText("সঠিক নয়");
 
     // Right password (only if ADMIN_PASSWORD env matches running server)
     if (process.env.ADMIN_PASSWORD) {
+      await page.fill("#admin-email", TEST_ADMIN_EMAIL);
       await page.fill("#admin-password", TEST_ADMIN_PASSWORD);
       await page.getByRole("button", { name: "প্রবেশ করুন" }).click();
       await expect(page.getByText("WD-ADMIN // LEADS")).toBeVisible();

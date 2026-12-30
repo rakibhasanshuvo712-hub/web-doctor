@@ -21,6 +21,7 @@ interface AdminClientProps {
 
 export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps) {
   const [authed, setAuthed] = useState(initialAuthed);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -63,6 +64,10 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
   async function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoginError(null);
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setLoginError("সঠিক অ্যাডমিন ইমেইল লিখুন।");
+      return;
+    }
     if (!password) {
       setLoginError("পাসওয়ার্ড লিখুন।");
       return;
@@ -73,7 +78,7 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
@@ -151,7 +156,25 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
               </div>
             )}
 
-            <form onSubmit={handleLogin} className="mt-5 space-y-4">
+            <form onSubmit={handleLogin} noValidate className="mt-5 space-y-4">
+              <div>
+                <label
+                  htmlFor="admin-email"
+                  className="block text-sm font-semibold text-[#1A1E1D] mb-1.5"
+                >
+                  অ্যাডমিন ইমেইল
+                </label>
+                <input
+                  id="admin-email"
+                  type="email"
+                  autoComplete="username"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@example.com"
+                  className="w-full border border-[#CFCBC0] bg-[#F8F7F2] px-3.5 py-2.5 text-base text-[#1A1E1D] focus:bg-white focus:border-[#0F4C45]"
+                />
+              </div>
+
               <div>
                 <label
                   htmlFor="admin-password"

@@ -40,24 +40,42 @@ const LEDGER_ITEMS = [
   },
   {
     num: "04",
+    title: "ডিজাইন, লেআউট ও কাস্টমার UX",
+    desc: "মোবাইলে লেখা/বক্স বাইরে যাওয়ার ঝুঁকি, ছবির Alt, পেজ কাঠামো ও Facebook শেয়ার প্রিভিউ।",
+    icon: Smartphone,
+  },
+  {
+    num: "05",
+    title: "লিংক ও বাটন পরীক্ষা",
+    desc: "বাইরের কতটি ওয়েবসাইটে লিংক যাচ্ছে, খালি (#) লিংক, অস্পষ্ট বাটন ও ভাঙা (404) লিংক যাচাই।",
+    icon: Globe,
+  },
+  {
+    num: "06",
+    title: "ওয়েবসাইটে এরর ডিটেকশন",
+    desc: "HTTP এরর, PHP/WordPress/SQL ক্র্যাশ মেসেজ এবং খালি ইমেজ বা স্ক্রিপ্ট সোর্স আছে কিনা।",
+    icon: AlertCircle,
+  },
+  {
+    num: "07",
     title: "SEO বেসিক (গুগল সার্চ)",
     desc: "Title ট্যাগ, Meta Description, H1 হেডিং এবং Favicon উপস্থিতি পরীক্ষা।",
     icon: Search,
   },
   {
-    num: "05",
+    num: "08",
     title: "সার্ভার রেসপন্স সময় (TTFB)",
     desc: "হোস্টিং ও ব্যাকএন্ড প্রথম জবাব দিতে কত মিলিসেকেন্ড সময় নিচ্ছে।",
     icon: Activity,
   },
   {
-    num: "06",
+    num: "09",
     title: "সাইট লোড ও Redirect সংখ্যা",
     desc: "HTTP স্ট্যাটাস কোড ঠিক আছে কিনা এবং অতিরিক্ত redirect হচ্ছে কিনা।",
     icon: Globe,
   },
   {
-    num: "07",
+    num: "10",
     title: "বেসিক নিরাপত্তা হেডার",
     desc: "X-Content-Type-Options এবং X-Frame-Options সুরক্ষা হেডার যাচাই।",
     icon: ShieldCheck,
@@ -367,10 +385,10 @@ export function WebDoctorClient() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#1A1E1D]">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
-              CHECKLIST // 01–07
+              CHECKLIST // 01–10
             </p>
             <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#1A1E1D]">
-              WebDoctor যে ৭টি জরুরি বিষয় পরীক্ষা করে
+              WebDoctor যে ১০টি জরুরি বিষয় পরীক্ষা করে
             </h2>
           </div>
           <p className="text-sm text-[#525B58] max-w-sm">

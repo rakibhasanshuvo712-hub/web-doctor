@@ -7,7 +7,10 @@ export type CheckId =
   | "seo"
   | "response"
   | "availability"
-  | "security";
+  | "security"
+  | "links"
+  | "ux"
+  | "errors";
 
 export interface CheckDetail {
   label: string;

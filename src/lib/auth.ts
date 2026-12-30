@@ -9,6 +9,11 @@ function getAdminPassword(): string | null {
   return value && value.length > 0 ? value : null;
 }
 
+function getAdminEmail(): string | null {
+  const value = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  return value && value.length > 0 ? value : null;
+}
+
 function getSigningSecret(): string | null {
   const custom = process.env.ADMIN_SESSION_SECRET?.trim();
   if (custom && custom.length >= 16) return custom;
@@ -32,6 +37,17 @@ export function verifyAdminPassword(input: string): boolean {
   const expected = getAdminPassword();
   if (!expected || !input) return false;
   return safeEqualString(input, expected);
+}
+
+export function isAdminEmailRequired(): boolean {
+  return getAdminEmail() !== null;
+}
+
+export function verifyAdminEmail(input: string): boolean {
+  const expected = getAdminEmail();
+  if (!expected) return true;
+  if (!input) return false;
+  return safeEqualString(input.trim().toLowerCase(), expected);
 }
 
 function sign(payload: string, secret: string): string {

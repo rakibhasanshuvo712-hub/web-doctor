@@ -821,6 +821,399 @@ function getGradeAndVerdict(score: number): { gradeBn: string; verdictBn: string
   };
 }
 
+async function evaluateLinksAndButtons(snapshot: HtmlSnapshot | null): Promise<CheckResult> {
+  if (!snapshot || !snapshot.html) {
+    return {
+      id: "links",
+      code: "CHK-08",
+      title: "Links & Buttons",
+      titleBn: "লিংক ও বাটন ঠিকমতো কাজ করছে কিনা",
+      status: "unavailable",
+      score: null,
+      metric: "মাপা যায়নি",
+      summary: "এইটা মাপা যায়নি কারণ পেজের HTML পড়া যায়নি।",
+    };
+  }
+
+  const html = snapshot.html;
+  const baseUrl = new URL(snapshot.finalUrl);
+  const anchorTags = html.match(/<a\b[^>]*>([\s\S]*?)<\/a>/gi) ?? [];
+  const buttonTags = html.match(/<button\b[^>]*>([\s\S]*?)<\/button>/gi) ?? [];
+
+  let internalCount = 0;
+  let emptyLinkCount = 0;
+  const externalHosts = new Set<string>();
+  const sampleUrls = new Set<string>();
+
+  for (const tag of anchorTags) {
+    const hrefMatch = tag.match(/\bhref\s*=\s*["']([^"']*)["']/i);
+    const href = hrefMatch ? hrefMatch[1].trim() : "";
+
+    if (!href || href === "#" || /^javascript:/i.test(href)) {
+      emptyLinkCount += 1;
+      continue;
+    }
+    if (/^(mailto:|tel:|sms:)/i.test(href)) {
+      continue;
+    }
+
+    try {
+      const resolved = new URL(href, baseUrl);
+      if (resolved.protocol !== "http:" && resolved.protocol !== "https:") continue;
+      if (resolved.hostname.toLowerCase() === baseUrl.hostname.toLowerCase()) {
+        internalCount += 1;
+      } else {
+        externalHosts.add(resolved.hostname.toLowerCase());
+      }
+      if (sampleUrls.size < 4 && resolved.href !== snapshot.finalUrl) {
+        sampleUrls.add(resolved.href);
+      }
+    } catch {
+      emptyLinkCount += 1;
+    }
+  }
+
+  // Count buttons with no visible text and no aria-label
+  let unlabeledButtons = 0;
+  for (const btn of buttonTags) {
+    const inner = stripTags(btn.replace(/^<button\b[^>]*>/i, "").replace(/<\/button>$/i, ""));
+    const hasAria = /\baria-label\s*=\s*["'][^"']+["']/i.test(btn);
+    if (!inner && !hasAria && !/<svg|<img/i.test(btn)) {
+      unlabeledButtons += 1;
+    }
+  }
+
+  // Probe up to 4 sample links in parallel to catch real 404/5xx broken links
+  let brokenProbed = 0;
+  let probedCount = 0;
+  if (sampleUrls.size > 0) {
+    const checks = await Promise.allSettled(
+      Array.from(sampleUrls).map(async (target) => {
+        const res = await safeFetch(target, {
+          timeoutMs: 3500,
+          maxRedirects: 3,
+          method: "HEAD",
+        });
+        await res.response.body?.cancel().catch(() => undefined);
+        return res.response.status;
+      })
+    );
+    for (const outcome of checks) {
+      if (outcome.status === "fulfilled") {
+        probedCount += 1;
+        if (outcome.value === 404 || outcome.value >= 500) {
+          brokenProbed += 1;
+        }
+      }
+    }
+  }
+
+  const extCount = externalHosts.size;
+  const details: CheckDetail[] = [
+    { label: "অভ্যন্তরীণ লিংক", value: `${internalCount}টি`, ok: true },
+    {
+      label: "বাইরের ওয়েবসাইট লিংক",
+      value: `${extCount}টি ডোমেইন`,
+      ok: extCount <= 5,
+    },
+    {
+      label: "খালি বা '#' লিংক",
+      value: `${emptyLinkCount}টি`,
+      ok: emptyLinkCount <= 2,
+    },
+    {
+      label: "ভাঙা লিংক (নমুনা যাচাই)",
+      value: probedCount > 0 ? `${brokenProbed}/${probedCount} ভাঙা` : "চেক করা যায়নি",
+      ok: brokenProbed === 0,
+    },
+  ];
+  if (unlabeledButtons > 0) {
+    details.push({ label: "অস্পষ্ট বাটন", value: `${unlabeledButtons}টি`, ok: false });
+  }
+
+  let score = 100;
+  if (brokenProbed > 0) score -= Math.min(45, brokenProbed * 25);
+  if (emptyLinkCount > 2) score -= Math.min(25, (emptyLinkCount - 2) * 5);
+  if (extCount > 6) score -= 15;
+  if (unlabeledButtons > 0) score -= Math.min(15, unlabeledButtons * 5);
+  score = Math.max(0, score);
+
+  if (score >= 85) {
+    return {
+      id: "links",
+      code: "CHK-08",
+      title: "Links & Buttons",
+      titleBn: "লিংক ও বাটন ঠিকমতো কাজ করছে কিনা",
+      status: "pass",
+      score,
+      metric: extCount > 0 ? `${extCount}টি বাইরের সাইট` : "সব ঠিক আছে",
+      summary:
+        "লিংক ও বাটনগুলো পরিষ্কার দেখাচ্ছে এবং পরীক্ষিত নমুনা লিংকে কোনো ভাঙা পেজ পাওয়া যায়নি।",
+      details,
+    };
+  }
+
+  if (score >= 55) {
+    return {
+      id: "links",
+      code: "CHK-08",
+      title: "Links & Buttons",
+      titleBn: "লিংক ও বাটন ঠিকমতো কাজ করছে কিনা",
+      status: "warning",
+      score,
+      metric: brokenProbed > 0 ? `${brokenProbed}টি ভাঙা` : `${emptyLinkCount}টি খালি লিংক`,
+      summary:
+        extCount > 6
+          ? `এই পেজ থেকে ${extCount}টি আলাদা বাইরের ওয়েবসাইটে লিংক যাচ্ছে — অপ্রয়োজনীয় লিংক কমালে গ্রাহক আপনার সাইটেই থাকবেন।`
+          : "কিছু খালি (#) লিংক বা অস্পষ্ট বাটন পাওয়া গেছে — ক্লিক করলে গ্রাহক সঠিক পেজে নাও যেতে পারেন।",
+      details,
+    };
+  }
+
+  return {
+    id: "links",
+    code: "CHK-08",
+    title: "Links & Buttons",
+    titleBn: "লিংক ও বাটন ঠিকমতো কাজ করছে কিনা",
+    status: "fail",
+    score,
+    metric: `${brokenProbed}টি ভাঙা লিংক`,
+    summary:
+      "ভাঙা বা অকার্যকর লিংক পাওয়া গেছে — এগুলোতে ক্লিক করলে কাস্টমার বিরক্ত হয়ে সাইট ছেড়ে চলে যাবেন।",
+    details,
+  };
+}
+
+function evaluateUxAndLayout(snapshot: HtmlSnapshot | null): CheckResult {
+  if (!snapshot || !snapshot.html) {
+    return {
+      id: "ux",
+      code: "CHK-09",
+      title: "Design, Layout & UX",
+      titleBn: "ডিজাইন, লেআউট ও কাস্টমার এক্সপেরিয়েন্স",
+      status: "unavailable",
+      score: null,
+      metric: "মাপা যায়নি",
+      summary: "এইটা মাপা যায়নি কারণ পেজের HTML পড়া যায়নি।",
+    };
+  }
+
+  const html = snapshot.html;
+
+  // Images missing alt text (hurts accessibility & broken image UX)
+  const imgTags = html.match(/<img\b[^>]*>/gi) ?? [];
+  const missingAlt = imgTags.filter((tag) => !/\balt\s*=\s*["'][^"']*["']/i.test(tag)).length;
+
+  // Risky fixed large inline widths that can cause boxes/text to overflow on phones
+  const inlineFixedWidthMatches =
+    html.match(/style\s*=\s*["'][^"']*(?:min-width|width)\s*:\s*(?:[6-9]\d{2}|[1-9]\d{3,})px/gi) ??
+    [];
+  const overflowRiskCount = inlineFixedWidthMatches.length;
+
+  // Semantic layout cues (signals clean, modern structure)
+  const hasHeader = /<header\b/i.test(html);
+  const hasMain = /<main\b/i.test(html);
+  const hasFooter = /<footer\b/i.test(html);
+  const semanticCount = [hasHeader, hasMain, hasFooter].filter(Boolean).length;
+
+  // Social share preview (how good the link looks when shared on Facebook/WhatsApp)
+  const ogTitle = extractMetaContent(html, "og:title");
+  const ogImage = extractMetaContent(html, "og:image");
+  const hasSocialPreview = Boolean(ogTitle && ogImage);
+
+  // Rough visible text volume check (empty/skeleton pages feel bad to customers)
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  const bodyNoScripts = (bodyMatch ? bodyMatch[1] : html)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
+  const textLen = stripTags(bodyNoScripts).length;
+
+  const details: CheckDetail[] = [
+    {
+      label: "মোবাইল Overflow ঝুঁকি",
+      value: overflowRiskCount === 0 ? "পাওয়া যায়নি" : `${overflowRiskCount}টি বড় বক্স`,
+      ok: overflowRiskCount === 0,
+    },
+    {
+      label: "ছবির Alt টেক্সট",
+      value:
+        imgTags.length === 0
+          ? "ছবি নেই"
+          : missingAlt === 0
+            ? `সব ঠিক (${imgTags.length}/${imgTags.length})`
+            : `${missingAlt}টি ছবিতে নেই`,
+      ok: missingAlt === 0,
+    },
+    {
+      label: "Facebook শেয়ার প্রিভিউ (OG)",
+      value: hasSocialPreview ? "সেট করা আছে" : "অসম্পূর্ণ/নেই",
+      ok: hasSocialPreview,
+    },
+    {
+      label: "পেজ কাঠামো (header/main/footer)",
+      value: `${semanticCount}/3 অংশ`,
+      ok: semanticCount >= 2,
+    },
+  ];
+
+  let score = 100;
+  if (overflowRiskCount > 0) score -= Math.min(30, overflowRiskCount * 15);
+  if (missingAlt > 0) score -= Math.min(20, missingAlt * 5);
+  if (!hasSocialPreview) score -= 18;
+  if (semanticCount < 2) score -= 12;
+  if (textLen < 120) score -= 15;
+  score = Math.max(0, score);
+
+  if (score >= 82) {
+    return {
+      id: "ux",
+      code: "CHK-09",
+      title: "Design, Layout & UX",
+      titleBn: "ডিজাইন, লেআউট ও কাস্টমার এক্সপেরিয়েন্স",
+      status: "pass",
+      score,
+      metric: "ভালো গঠন",
+      summary:
+        "পেজের কাঠামো, ছবি ও শেয়ার প্রিভিউ পরিষ্কার — গ্রাহকের কাছে দেখতে বিশ্বাসযোগ্য হওয়ার ভালো ভিত্তি আছে।",
+      details,
+    };
+  }
+
+  if (score >= 55) {
+    return {
+      id: "ux",
+      code: "CHK-09",
+      title: "Design, Layout & UX",
+      titleBn: "ডিজাইন, লেআউট ও কাস্টমার এক্সপেরিয়েন্স",
+      status: "warning",
+      score,
+      metric: overflowRiskCount > 0 ? "Overflow ঝুঁকি" : "উন্নতি দরকার",
+      summary:
+        overflowRiskCount > 0
+          ? "মোবাইলে কিছু লেখা বা বক্স স্ক্রিনের বাইরে চলে যাওয়ার ঝুঁকি আছে এবং ডিজাইন আরও গোছানো দরকার।"
+          : "ডিজাইন ও কাস্টমার এক্সপেরিয়েন্স মাঝারি — Facebook শেয়ার ইমেজ ও ছবির তথ্য যোগ করলে অনেক প্রফেশনাল দেখাবে।",
+      details,
+    };
+  }
+
+  return {
+    id: "ux",
+    code: "CHK-09",
+    title: "Design, Layout & UX",
+    titleBn: "ডিজাইন, লেআউট ও কাস্টমার এক্সপেরিয়েন্স",
+    status: "fail",
+    score,
+    metric: "দুর্বল গঠন",
+    summary:
+      "পেজের লেআউট কাঠামো অসম্পূর্ণ — কাস্টমারের কাছে দেখতে অপেশাদার লাগার ও মোবাইল স্ক্রিনে ভেঙে যাওয়ার ঝুঁকি বেশি।",
+    details,
+  };
+}
+
+function evaluateErrors(snapshot: HtmlSnapshot | null): CheckResult {
+  if (!snapshot || !snapshot.html) {
+    return {
+      id: "errors",
+      code: "CHK-10",
+      title: "Error Detection",
+      titleBn: "ওয়েবসাইটে কোনো এরর আছে কিনা",
+      status: snapshot ? "warning" : "fail",
+      score: snapshot ? 50 : 0,
+      metric: snapshot ? "HTML খালি" : "লোড এরর",
+      summary: snapshot
+        ? "পেজ থেকে কোনো HTML কন্টেন্ট পাওয়া যায়নি।"
+        : "ওয়েবসাইটটি লোড হতে এরর দিয়েছে — গ্রাহকরা পেজ দেখতে পাবেন না।",
+    };
+  }
+
+  const html = snapshot.html;
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  const visibleBody = stripTags(
+    (bodyMatch ? bodyMatch[1] : html)
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+  );
+
+  const errorPatterns: Array<{ label: string; regex: RegExp }> = [
+    { label: "PHP Fatal/Parse Error", regex: /\b(?:Fatal error|Parse error)\s*:/i },
+    { label: "PHP Warning/Notice", regex: /\b(?:Warning|Notice)\s*:\s+.*\bon line\s+\d+/i },
+    { label: "WordPress Critical Error", regex: /There has been a critical error on this website/i },
+    { label: "Database/SQL Error", regex: /SQL syntax|Error establishing a database connection/i },
+    { label: "Runtime/Next.js Error", regex: /Unhandled Runtime Error|__next_error__/i },
+    { label: "Server 500 Message", regex: /\b500\s+Internal Server Error\b/i },
+  ];
+
+  const foundErrors = errorPatterns
+    .filter((p) => p.regex.test(visibleBody) || p.regex.test(html.slice(0, 8000)))
+    .map((p) => p.label);
+
+  // Empty img src="" or script src=""
+  const emptySrcCount = (html.match(/<(?:img|script)\b[^>]*\bsrc\s*=\s*["']\s*["']/gi) ?? []).length;
+
+  const isHttpError = snapshot.statusCode >= 400;
+
+  const details: CheckDetail[] = [
+    {
+      label: "সার্ভার স্ট্যাটাস",
+      value: isHttpError ? `Error ${snapshot.statusCode}` : `${snapshot.statusCode} OK`,
+      ok: !isHttpError,
+    },
+    {
+      label: "পেজে দৃশ্যমান এরর মেসেজ",
+      value: foundErrors.length === 0 ? "পাওয়া যায়নি" : `${foundErrors.length}টি এরর`,
+      ok: foundErrors.length === 0,
+    },
+    {
+      label: "খালি img/script সোর্স",
+      value: emptySrcCount === 0 ? "নেই" : `${emptySrcCount}টি`,
+      ok: emptySrcCount === 0,
+    },
+  ];
+
+  if (!isHttpError && foundErrors.length === 0 && emptySrcCount === 0) {
+    return {
+      id: "errors",
+      code: "CHK-10",
+      title: "Error Detection",
+      titleBn: "ওয়েবসাইটে কোনো এরর আছে কিনা",
+      status: "pass",
+      score: 100,
+      metric: "এরর নেই",
+      summary:
+        "সার্ভার রেসপন্স ও দৃশ্যমান HTML-এ কোনো PHP, ডাটাবেস বা সার্ভার এরর পাওয়া যায়নি।",
+      details,
+    };
+  }
+
+  if (foundErrors.length > 0 || isHttpError) {
+    return {
+      id: "errors",
+      code: "CHK-10",
+      title: "Error Detection",
+      titleBn: "ওয়েবসাইটে কোনো এরর আছে কিনা",
+      status: "fail",
+      score: isHttpError ? 15 : 25,
+      metric: foundErrors.length > 0 ? foundErrors[0] : `HTTP ${snapshot.statusCode}`,
+      summary:
+        "ওয়েবসাইটে দৃশ্যমান এরর পাওয়া গেছে — এতে গ্রাহকরা অবিশ্বাস করবেন এবং বিক্রি কমে যাবে।",
+      details,
+    };
+  }
+
+  return {
+    id: "errors",
+    code: "CHK-10",
+    title: "Error Detection",
+    titleBn: "ওয়েবসাইটে কোনো এরর আছে কিনা",
+    status: "warning",
+    score: 70,
+    metric: `${emptySrcCount}টি সতর্কতা`,
+    summary:
+      "বড় কোনো ক্র্যাশ নেই, তবে খালি ইমেজ বা স্ক্রিপ্ট সোর্স পাওয়া গেছে — ব্রাউজারে কনসোল এরর হতে পারে।",
+    details,
+  };
+}
+
 export async function runWebsiteCheck(normalizedUrl: string): Promise<HealthReport> {
   // Run HTML fetch and Google PageSpeed Insights in parallel
   const [snapshotOutcome, pageSpeedOutcome] = await Promise.all([
@@ -829,12 +1222,18 @@ export async function runWebsiteCheck(normalizedUrl: string): Promise<HealthRepo
   ]);
 
   const { snapshot, error: fetchError } = snapshotOutcome;
-  const httpsCheck = await evaluateHttps(normalizedUrl, snapshot);
+  const [httpsCheck, linksCheck] = await Promise.all([
+    evaluateHttps(normalizedUrl, snapshot),
+    evaluateLinksAndButtons(snapshot),
+  ]);
 
   const checks: CheckResult[] = [
     pageSpeedOutcome.check,
     httpsCheck,
     evaluateMobile(snapshot),
+    evaluateUxAndLayout(snapshot),
+    linksCheck,
+    evaluateErrors(snapshot),
     evaluateSeo(snapshot),
     evaluateResponseTime(snapshot),
     evaluateAvailability(snapshot, fetchError),
@@ -843,13 +1242,16 @@ export async function runWebsiteCheck(normalizedUrl: string): Promise<HealthRepo
 
   // Weighted overall score only across checks that returned a numeric score
   const weights: Record<CheckResult["id"], number> = {
-    pagespeed: 30,
-    https: 15,
-    mobile: 15,
-    seo: 15,
-    response: 10,
-    availability: 10,
-    security: 5,
+    pagespeed: 22,
+    https: 12,
+    mobile: 12,
+    seo: 10,
+    response: 8,
+    availability: 8,
+    security: 4,
+    links: 8,
+    ux: 8,
+    errors: 8,
   };
 
   let weightedSum = 0;
