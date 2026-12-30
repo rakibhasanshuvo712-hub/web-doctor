@@ -440,21 +440,21 @@ export function WebDoctorClient() {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href={siteConfig.links.whatsapp}
+                href={siteConfig.links.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#D97706] hover:bg-[#B45309] text-white font-semibold px-6 py-3.5 text-base transition-colors"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp-এ মেসেজ করুন
+                Facebook-এ মেসেজ করুন
               </a>
               <a
-                href={siteConfig.links.facebook}
+                href={siteConfig.links.website}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 border border-white/35 hover:bg-white/10 text-white font-semibold px-6 py-3.5 text-base transition-colors"
               >
-                Facebook পেজ দেখুন
+                MavroNex ওয়েবসাইট দেখুন
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

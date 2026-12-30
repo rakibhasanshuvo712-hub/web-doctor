@@ -170,7 +170,7 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
+                  placeholder="admin@mavronexsolutions.com"
                   className="w-full border border-[#CFCBC0] bg-[#F8F7F2] px-3.5 py-2.5 text-base text-[#1A1E1D] focus:bg-white focus:border-[#0F4C45]"
                 />
               </div>
