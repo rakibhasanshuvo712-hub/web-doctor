@@ -36,7 +36,7 @@ export default function HomePage() {
           </Link>
 
           <a
-            href={siteConfig.links.whatsapp}
+            href={siteConfig.links.facebook}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs sm:text-sm font-semibold text-[#0F4C45] border border-[#0F4C45]/30 hover:border-[#0F4C45] hover:bg-[#0F4C45] hover:text-white px-3.5 py-2 transition-colors"
