@@ -106,6 +106,12 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
     return "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]";
   }
 
+  function daysRemaining(createdAt: string): number {
+    const createdMs = new Date(createdAt).getTime();
+    const expireMs = createdMs + 30 * 24 * 60 * 60 * 1000;
+    return Math.max(0, Math.ceil((expireMs - Date.now()) / (24 * 60 * 60 * 1000)));
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F2]">
       <header className="bg-white border-b border-[#E2DFD5]">
@@ -253,6 +259,10 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
               </div>
             </div>
 
+            <div className="border-l-[3px] border-[#0F4C45] bg-[#F0EEE6] px-4 py-3 text-sm text-[#1A1E1D]">
+              <strong>অটো-ডিলিট চালু:</strong> প্রাইভেসির জন্য ৩০ দিনের পুরনো কাস্টমার লিডগুলো প্রতিদিন স্বয়ংক্রিয়ভাবে ডাটাবেস থেকে মুছে ফেলা হয়।
+            </div>
+
             {leadsError && (
               <div
                 role="alert"
@@ -287,6 +297,7 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
                         <th className="py-3 px-4">ফোন / WhatsApp</th>
                         <th className="py-3 px-4">চেক করা URL</th>
                         <th className="py-3 px-4 text-right">স্কোর</th>
+                        <th className="py-3 px-4 text-right">ডিলিট বাকি</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ECEAE1]">
@@ -328,6 +339,9 @@ export function AdminClient({ initialAuthed, adminConfigured }: AdminClientProps
                             >
                               {lead.overallScore}/100
                             </span>
+                          </td>
+                          <td className="py-3 px-4 text-right whitespace-nowrap font-mono text-xs text-[#525B58] tabular-nums">
+                            {daysRemaining(lead.createdAt)} দিন
                           </td>
                         </tr>
                       ))}

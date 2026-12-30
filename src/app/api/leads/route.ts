@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { siteConfig } from "@/config/site.config";
 import { getDb, isDatabaseConfigured } from "@/db";
+import { purgeExpiredLeads } from "@/db/cleanup";
 import { leads } from "@/db/schema";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -83,6 +84,8 @@ export async function POST(request: Request) {
 
   try {
     const db = getDb();
+    // Opportunistically delete expired leads older than 30 days
+    await purgeExpiredLeads().catch(() => undefined);
     const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000);
 
     const existing = await db

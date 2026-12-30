@@ -1,6 +1,7 @@
 import { desc } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb, isDatabaseConfigured } from "@/db";
+import { purgeExpiredLeads } from "@/db/cleanup";
 import { leads } from "@/db/schema";
 import { isAuthenticatedAdmin } from "@/lib/auth";
 
@@ -27,6 +28,9 @@ export async function GET(request: Request) {
   }
 
   try {
+    // Always purge leads older than 30 days before displaying/exporting
+    await purgeExpiredLeads().catch(() => undefined);
+
     const db = getDb();
     const rows = await db
       .select({
