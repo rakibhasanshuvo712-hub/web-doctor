@@ -40,8 +40,18 @@ export const metadata: Metadata = {
   authors: [{ name: "MavroNex Solutions", url: "https://mavronex-solutions.vercel.app" }],
   creator: "MavroNex Solutions",
   publisher: "MavroNex Solutions",
+  applicationName: "WebDoctor",
+  category: "technology",
   alternates: {
     canonical: "/",
+  },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  appleWebApp: {
+    capable: true,
+    title: "WebDoctor",
+    statusBarStyle: "default",
   },
   openGraph: {
     type: "website",

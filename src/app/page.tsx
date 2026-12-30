@@ -25,7 +25,34 @@ export default function HomePage() {
           name: siteConfig.companyName,
           url: siteConfig.links.website,
           sameAs: [siteConfig.links.facebook],
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              telephone: "+8801612848348",
+              contactType: "customer support",
+              areaServed: "BD",
+              availableLanguage: ["bn", "en"],
+            },
+            {
+              "@type": "ContactPoint",
+              telephone: "+8801319124986",
+              contactType: "technical support",
+              areaServed: "BD",
+              availableLanguage: ["bn", "en"],
+            },
+          ],
         },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "WebDoctor",
+            item: "https://web-doctor-rho.vercel.app/",
+          },
+        ],
       },
       {
         "@type": "FAQPage",
@@ -35,12 +62,12 @@ export default function HomePage() {
             name: "WebDoctor কি সম্পূর্ণ ফ্রি?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "হ্যাঁ, WebDoctor দিয়ে আপনি ফ্রিতে আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, লিংক, এরর ও SEO চেক করতে পারবেন।",
+              text: "হ্যাঁ, WebDoctor দিয়ে আপনি ফ্রিতে আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, লিংক, এরর ও SEO চেক করতে পারবেন। কোনো অ্যাকাউন্ট খুলতে হয় না।",
             },
           },
           {
             "@type": "Question",
-            name: "WebDoctor কোন বিষয়গুলো চেক করে?",
+            name: "WebDoctor কোন ১০টি বিষয় চেক করে?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "Google PageSpeed, HTTPS ও redirect, Mobile Friendly viewport, ডিজাইন ও UX কাঠামো, বাইরের/ভাঙা লিংক ও বাটন, দৃশ্যমান এরর মেসেজ, SEO ট্যাগ, TTFB রেসপন্স সময়, HTTP স্ট্যাটাস ও নিরাপত্তা হেডার।",
@@ -48,10 +75,18 @@ export default function HomePage() {
           },
           {
             "@type": "Question",
+            name: "ওয়েবসাইট স্লো বা এরর থাকলে কী প্রভাব পড়ে?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "মোবাইল ডেটায় সাইট দেরিতে খুললে বা ভাঙা লিংক/এরর দেখালে গ্রাহকরা না কিনেই ফিরে যান এবং Google সার্চ র‍্যাঙ্কিংয়েও সাইট পিছিয়ে পড়ে।",
+            },
+          },
+          {
+            "@type": "Question",
             name: "সমস্যাগুলো ঠিক করতে চাইলে কী করব?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "পেজের নিচে থাকা MavroNex Solutions-এর WhatsApp বা Facebook পেজ বাটনে ক্লিক করে সরাসরি যোগাযোগ করতে পারবেন।",
+              text: "পেজের নিচে থাকা MavroNex Solutions-এর WhatsApp (মেহেরিন — CEO বা রাকিব — CTO) অথবা Facebook পেজ বাটনে ক্লিক করে সরাসরি যোগাযোগ করতে পারবেন।",
             },
           },
         ],

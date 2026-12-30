@@ -422,6 +422,54 @@ export function WebDoctorClient() {
         </ol>
       </section>
 
+      {/* Visible SEO FAQ Section (matches FAQPage JSON-LD schema) */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
+        <div className="pb-5 border-b border-[#E2DFD5]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0F4C45]">
+            FAQ // সাধারণ প্রশ্নোত্তর
+          </p>
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#1A1E1D]">
+            WebDoctor সম্পর্কে সাধারণ প্রশ্ন
+          </h2>
+        </div>
+
+        <div className="divide-y divide-[#E2DFD5]">
+          {[
+            {
+              q: "WebDoctor কি সম্পূর্ণ ফ্রি?",
+              a: "হ্যাঁ, WebDoctor দিয়ে আপনি ফ্রিতে আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, লিংক, এরর ও SEO চেক করতে পারবেন। কোনো অ্যাকাউন্ট খুলতে হয় না।",
+            },
+            {
+              q: "WebDoctor কোন ১০টি বিষয় চেক করে?",
+              a: "Google PageSpeed, HTTPS ও redirect, Mobile Friendly viewport, ডিজাইন ও UX কাঠামো, বাইরের/ভাঙা লিংক ও বাটন, দৃশ্যমান এরর মেসেজ, SEO ট্যাগ, TTFB রেসপন্স সময়, HTTP স্ট্যাটাস ও নিরাপত্তা হেডার।",
+            },
+            {
+              q: "ওয়েবসাইট স্লো বা এরর থাকলে কী প্রভাব পড়ে?",
+              a: "মোবাইল ডেটায় সাইট দেরিতে খুললে বা ভাঙা লিংক/এরর দেখালে গ্রাহকরা না কিনেই ফিরে যান এবং Google সার্চ র‍্যাঙ্কিংয়েও সাইট পিছিয়ে পড়ে।",
+            },
+            {
+              q: "সমস্যাগুলো ঠিক করতে চাইলে কী করব?",
+              a: "পেজের নিচে থাকা MavroNex Solutions-এর WhatsApp (মেহেরিন — CEO বা রাকিব — CTO) অথবা Facebook পেজ বাটনে ক্লিক করে সরাসরি যোগাযোগ করতে পারবেন।",
+            },
+          ].map((item) => (
+            <details key={item.q} className="group py-4">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-base sm:text-lg text-[#1A1E1D] hover:text-[#0F4C45] transition-colors">
+                <span>{item.q}</span>
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-lg text-[#0F4C45] transition-transform duration-200 group-open:rotate-45 shrink-0"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#525B58] max-w-3xl">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* Final CTA Band — Pine Slate */}
       <section className="bg-[#18312E] text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
