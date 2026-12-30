@@ -95,22 +95,14 @@ export default function HomePage() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/admin"
-              className="text-xs sm:text-sm font-semibold text-[#525B58] hover:text-[#0F4C45] px-2.5 py-2 transition-colors"
-            >
-              Admin
-            </Link>
-            <a
-              href={siteConfig.links.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-semibold text-[#0F4C45] border border-[#0F4C45]/30 hover:border-[#0F4C45] hover:bg-[#0F4C45] hover:text-white px-3.5 py-2 transition-colors"
-            >
-              সাহায্য নিন
-            </a>
-          </div>
+          <a
+            href={siteConfig.links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs sm:text-sm font-semibold text-[#0F4C45] border border-[#0F4C45]/30 hover:border-[#0F4C45] hover:bg-[#0F4C45] hover:text-white px-3.5 py-2 transition-colors"
+          >
+            সাহায্য নিন
+          </a>
         </div>
       </header>
 
@@ -129,12 +121,6 @@ export default function HomePage() {
             <span className="text-[#94A39E]">
               ফ্রি ওয়েবসাইট হেলথ চেকার
             </span>
-            <Link
-              href="/admin"
-              className="hover:text-white transition-colors underline underline-offset-4"
-            >
-              Admin
-            </Link>
           </div>
         </div>
       </footer>
