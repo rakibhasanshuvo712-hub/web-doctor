@@ -3,8 +3,68 @@ import { WebDoctorClient } from "@/components/WebDoctorClient";
 import { siteConfig } from "@/config/site.config";
 
 export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name: siteConfig.appName,
+        url: "https://web-doctor-rho.vercel.app",
+        description:
+          "Free website health checker for Bangladeshi businesses — tests speed (PageSpeed), mobile friendliness, HTTPS, SEO, UX/layout, links, buttons, and errors.",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Any",
+        inLanguage: ["bn", "en"],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "BDT",
+        },
+        provider: {
+          "@type": "Organization",
+          name: siteConfig.companyName,
+          url: siteConfig.links.website,
+          sameAs: [siteConfig.links.facebook],
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "WebDoctor কি সম্পূর্ণ ফ্রি?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "হ্যাঁ, WebDoctor দিয়ে আপনি ফ্রিতে আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, লিংক, এরর ও SEO চেক করতে পারবেন।",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "WebDoctor কোন বিষয়গুলো চেক করে?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Google PageSpeed, HTTPS ও redirect, Mobile Friendly viewport, ডিজাইন ও UX কাঠামো, বাইরের/ভাঙা লিংক ও বাটন, দৃশ্যমান এরর মেসেজ, SEO ট্যাগ, TTFB রেসপন্স সময়, HTTP স্ট্যাটাস ও নিরাপত্তা হেডার।",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "সমস্যাগুলো ঠিক করতে চাইলে কী করব?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "পেজের নিচে থাকা MavroNex Solutions-এর WhatsApp বা Facebook পেজ বাটনে ক্লিক করে সরাসরি যোগাযোগ করতে পারবেন।",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Minimal Crisp Header */}
       <header className="sticky top-0 z-30 bg-[#F8F7F2]/95 backdrop-blur-sm border-b border-[#E2DFD5]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">

@@ -16,17 +16,58 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const SITE_URL = "https://web-doctor-rho.vercel.app";
+
 export const metadata: Metadata = {
-  title: "WebDoctor — ফ্রি ওয়েবসাইট হেলথ চেকার | Mavronex",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "WebDoctor — ফ্রি ওয়েবসাইট হেলথ চেকার | MavroNex Solutions",
+    template: "%s | WebDoctor",
+  },
   description:
-    "আপনার ওয়েবসাইটের স্পিড, মোবাইল ভিউ, HTTPS, SEO ও বেসিক নিরাপত্তা ফ্রিতে যাচাই করুন। সহজ বাংলায় জানুন কোথায় সমস্যা এবং কেন তা ব্যবসার জন্য জরুরি।",
+    "আপনার ওয়েবসাইটের স্পিড, মোবাইল রেসপন্সিভ, HTTPS, লিংক, এরর ও SEO ফ্রিতে চেক করুন। মাত্র কয়েক সেকেন্ডে সহজ বাংলায় জানুন কোথায় সমস্যা এবং কেন তা আপনার ব্যবসার জন্য জরুরি।",
   keywords: [
     "WebDoctor",
     "website health checker Bangladesh",
-    "Mavronex",
-    "speed test",
-    "SEO checker Bengali",
+    "free website speed test Bangla",
+    "SEO checker Bangladesh",
+    "mobile friendly checker",
+    "broken link checker",
+    "ওয়েবসাইট চেকার",
+    "ওয়েবসাইট স্পিড টেস্ট",
+    "MavroNex Solutions",
   ],
+  authors: [{ name: "MavroNex Solutions", url: "https://mavronex-solutions.vercel.app" }],
+  creator: "MavroNex Solutions",
+  publisher: "MavroNex Solutions",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "bn_BD",
+    url: SITE_URL,
+    siteName: "WebDoctor — MavroNex Solutions",
+    title: "WebDoctor — আপনার ওয়েবসাইট কতটা ভালো? ফ্রিতে চেক করুন",
+    description:
+      "Speed, Mobile View, HTTPS, Links, Errors ও SEO — ১০টি জরুরি চেক একসাথে সহজ বাংলায়। ফ্রি টুল বাই MavroNex Solutions।",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WebDoctor — ফ্রি ওয়েবসাইট হেলথ চেকার",
+    description:
+      "আপনার ওয়েবসাইটের Speed, Mobile View, HTTPS, Links, Errors ও SEO ফ্রিতে চেক করুন সহজ বাংলায়।",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
